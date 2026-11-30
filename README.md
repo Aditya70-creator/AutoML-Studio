@@ -6,7 +6,14 @@
 
   <br/><br/>
 
+  <a href="https://automl-studio-tkefvak8qjyxgr6kggu8en.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_Launch_Live_Platform-Streamlit_Cloud-00E7FF?style=for-the-badge&logo=streamlit&logoColor=white" alt="Launch AutoML Studio Live Platform" />
+  </a>
+
+  <br/><br/>
+
   ![CI Pipeline](https://github.com/Aditya70-creator/AutoML-Studio/actions/workflows/ci.yml/badge.svg)
+  ![Keep Alive](https://github.com/Aditya70-creator/AutoML-Studio/actions/workflows/keep_alive.yml/badge.svg)
   ![Python](https://img.shields.io/badge/Python-3.11-38bdf8?style=flat-square&logo=python&logoColor=white)
   ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-AutoML_Pipelines-f7931e?style=flat-square&logo=scikitlearn&logoColor=white)
   ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -15,6 +22,18 @@
   ![License](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)
 
 </div>
+
+---
+
+## 🌐 Live Interactive Deployment
+
+Explore AutoML Studio through its live web application deployed on Streamlit Cloud.
+
+**[🚀 Launch AutoML Studio Live Platform](https://automl-studio-tkefvak8qjyxgr6kggu8en.streamlit.app/)**
+
+Upload any tabular CSV dataset or test built-in classification and regression benchmarks to automatically preprocess features, compare candidate estimators on a live leaderboard, inspect feature importances, and export trained `.joblib` model artifacts.
+
+> **Note:** The live Streamlit Cloud application provides the interactive AutoML Studio workspace, while the FastAPI service exposes REST endpoints (`/train` and `/health`) for programmatic model training.
 
 ---
 
@@ -87,10 +106,22 @@ flowchart TD
 - Automatically extracts the top 10 most influential features from tree-based `feature_importances_` or linear `coef_` weights.
 - Bundles the winning preprocessor and estimator into a single Scikit-Learn `Pipeline` ready for one-click `.joblib` download and production inference.
 
-### 4. ⚡ FastAPI Service & Automated Pytest CI
+### 4. ⚡ FastAPI Service & Continuous Availability
 - **`GET /health`:** Service readiness endpoint.
 - **`POST /train`:** Pydantic-validated endpoint accepting JSON records, target column, and split configuration to return ranked benchmark metrics.
-- **GitHub Actions CI:** Runs automated Pytest suites across both classification and regression pipelines on every push.
+- **GitHub Actions CI & 24x7 Keep-Alive:** Runs automated Pytest suites across both classification and regression pipelines on every push, while a scheduled workflow pings the deployed Streamlit instance every 6 hours to prevent hibernation.
+
+---
+
+## 📊 Evaluation & Benchmark Metrics
+
+| Task Type | Metric | Purpose |
+|---|---|---|
+| **Classification** | **Weighted F1 Score** | Primary ranking metric balancing precision and recall across classes. |
+| **Classification** | **Accuracy** | Overall proportion of correctly classified validation samples. |
+| **Regression** | **R2 Score** | Primary ranking metric measuring explained target variance. |
+| **Regression** | **RMSE & MAE** | Measures prediction error magnitude in target units. |
+| **System** | **Train Time (ms)** | Tracks per-estimator preprocessing and fitting latency. |
 
 ---
 
@@ -105,7 +136,7 @@ flowchart TD
 | Visualization | Plotly | Feature importance bar charts |
 | Backend API | FastAPI, Uvicorn, Pydantic | RESTful AutoML training endpoints |
 | Serialization | Joblib | Exportable end-to-end model artifacts |
-| Testing & CI | Pytest, HTTPX, GitHub Actions | Automated unit and endpoint validation |
+| Testing & CI | Pytest, HTTPX, GitHub Actions | Automated validation & 24x7 keep-alive automation |
 
 ---
 
@@ -115,7 +146,8 @@ flowchart TD
 AutoML-Studio/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                # Automated Pytest CI pipeline
+│       ├── ci.yml                # Automated Pytest CI pipeline
+│       └── keep_alive.yml        # Scheduled 24x7 Streamlit Cloud keep-alive workflow
 ├── .streamlit/
 │   └── config.toml               # Dark-neon UI theme configuration
 ├── api/
@@ -138,47 +170,16 @@ AutoML-Studio/
 
 ---
 
-## 💻 Local Setup & Execution
+## 🗺️ Engineering Roadmap
 
-### 1. Clone the Repository
-
-```powershell
-git clone [https://github.com/Aditya70-creator/AutoML-Studio.git](https://github.com/Aditya70-creator/AutoML-Studio.git)
-cd AutoML-Studio
-```
-
-### 2. Create and Activate Virtual Environment
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install Dependencies
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Run Automated Pytest Suite
-
-```powershell
-$env:PYTHONPATH="."
-pytest -v
-```
-
-### 5. Launch the Streamlit Studio Dashboard
-
-```powershell
-streamlit run app/dashboard.py
-```
-
-### 6. Run the FastAPI Server (Optional)
-
-```powershell
-uvicorn api.main:app --reload --port 8000
-```
+- [x] Automatic classification vs. regression task inference (`src/engine/automl.py`)
+- [x] Leak-free `ColumnTransformer` preprocessing for numeric and categorical features
+- [x] Multi-model training and ranked leaderboard benchmarking
+- [x] Model-agnostic top-10 feature importance extraction
+- [x] FastAPI `/train` and `/health` REST endpoints (`api/main.py`)
+- [x] Automated Pytest CI suite (`tests/test_automl.py`, `tests/test_api.py`)
+- [x] Interactive dark-neon Streamlit Studio UI with `.joblib` artifact export (`app/dashboard.py`)
+- [x] Live deployment on Streamlit Cloud with 24x7 GitHub Actions keep-alive workflow
 
 ---
 
@@ -194,6 +195,7 @@ This project is licensed under the **MIT License**.
 
 - **GitHub:** [@Aditya70-creator](https://github.com/Aditya70-creator)
 - **Repository:** [AutoML-Studio](https://github.com/Aditya70-creator/AutoML-Studio)
+- **Live Application:** [AutoML Studio on Streamlit Cloud](https://automl-studio-tkefvak8qjyxgr6kggu8en.streamlit.app/)
 
 ---
 
