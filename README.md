@@ -1,171 +1,206 @@
-# 🧪 AutoML-Studio — Leak-Free Tabular AutoML & Model Registry
+# ⚡ AutoML Studio — Automated Tabular ML & Model Leaderboard
 
-![Status](https://img.shields.io/badge/Status-In_Development-A855F7?style=for-the-badge)
-![Domain](https://img.shields.io/badge/Domain-AutoML_%26_MLOps_Platform-00E7FF?style=for-the-badge)
-![Stack](https://img.shields.io/badge/Stack-Scikit--Learn_%7C_Optuna_%7C_MLflow_%7C_Streamlit-3B82F6?style=for-the-badge)
+<div align="center">
 
-> **AutoML-Studio** is a modular tabular AutoML platform designed to automate dataset profiling, task inference, leakage-aware preprocessing, Bayesian hyperparameter optimization, model evaluation, explainability, and experiment tracking through MLflow.
+  <img src="./assets/automl-banner.svg" alt="AutoML Studio Banner" width="100%" />
+
+  <br/><br/>
+
+  ![CI Pipeline](https://github.com/Aditya70-creator/AutoML-Studio/actions/workflows/ci.yml/badge.svg)
+  ![Python](https://img.shields.io/badge/Python-3.11-38bdf8?style=flat-square&logo=python&logoColor=white)
+  ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-AutoML_Pipelines-f7931e?style=flat-square&logo=scikitlearn&logoColor=white)
+  ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+  ![Streamlit](https://img.shields.io/badge/UI-Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white)
+  ![Pytest](https://img.shields.io/badge/Tests-Pytest_Verified-10b981?style=flat-square&logo=pytest&logoColor=white)
+  ![License](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)
+
+</div>
 
 ---
 
-## 🏗️ System Architecture
+## 📌 Overview
 
-```mermaid id="a7mx3z"
-flowchart LR
-    CSV["Raw Tabular Dataset"] --> Audit["Data Quality Audit<br/>& Task Inference"]
-    Audit --> Pipe["Leak-Free Preprocessing<br/>Scikit-learn Pipeline"]
-    Pipe --> Opt["Optuna Hyperparameter<br/>Optimization"]
-    Opt --> Gate["Model Evaluation<br/>& Quality Gate"]
-    Gate --> SHAP["SHAP Explainability<br/>& Model Report"]
-    SHAP --> Reg[("MLflow Tracking<br/>& Model Registry")]
+**AutoML Studio** is an end-to-end automated machine learning platform for tabular datasets built with **Scikit-Learn**, **FastAPI**, and **Streamlit**.
 
-    style CSV fill:#070b14,stroke:#00E7FF,stroke-width:2px,color:#ffffff
-    style Audit fill:#0f172a,stroke:#3B82F6,stroke-width:2px,color:#ffffff
-    style Pipe fill:#0f172a,stroke:#00E7FF,stroke-width:2px,color:#ffffff
-    style Opt fill:#0f172a,stroke:#8B5CF6,stroke-width:2px,color:#ffffff
-    style Gate fill:#0f172a,stroke:#10B981,stroke-width:2px,color:#ffffff
-    style SHAP fill:#0f172a,stroke:#c084fc,stroke-width:2px,color:#ffffff
-    style Reg fill:#070b14,stroke:#f59e0b,stroke-width:2px,color:#ffffff
+Given any structured CSV dataset or JSON payload, AutoML Studio automatically infers whether the task is supervised **classification** or **regression**, constructs leak-free numerical and categorical preprocessing pipelines, trains and benchmarks multiple candidate estimators, ranks models on a live leaderboard, extracts feature importances, and exports the winning serialized pipeline as a downloadable `.joblib` artifact.
+
+### 🎯 Core Objectives
+
+- Automatically infer problem types (`classification` vs `regression`) from target column distributions.
+- Construct leak-free `ColumnTransformer` preprocessing pipelines fitted strictly on training splits.
+- Benchmark ensemble and linear baselines side by side with latency tracking.
+- Surface top predictive drivers via model-agnostic feature importance extraction.
+- Expose training workflows through both a dark-neon Streamlit Studio UI and a schema-validated FastAPI REST endpoint.
+
+---
+
+## 🏗️ End-to-End Pipeline & Architecture
+
+<div align="center">
+
+  <img src="./assets/automl-pipeline.svg" alt="AutoML Studio Pipeline" width="100%" />
+
+</div>
+
+### System Workflow
+
+```mermaid
+flowchart TD
+    A["Tabular CSV / JSON Records"] --> B["Automatic Task Type Detection"]
+    B --> C["Leak-Free Train / Validation Split"]
+    C --> D["ColumnTransformer Preprocessing"]
+    D --> E["Numeric: Median Imputer + StandardScaler"]
+    D --> F["Categorical: Mode Imputer + OneHotEncoder"]
+    E --> G["Multi-Model Training Arena"]
+    F --> G
+    G --> H["Ranked Model Leaderboard"]
+    G --> I["Feature Importance Extractor"]
+    H --> J["Streamlit Interactive Studio & .joblib Export"]
+    H --> K["FastAPI /train REST Endpoint"]
+
+    style A fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#ffffff
+    style B fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#ffffff
+    style C fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#ffffff
+    style D fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#ffffff
+    style E fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#ffffff
+    style F fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#ffffff
+    style G fill:#78350f,stroke:#fbbf24,stroke-width:2px,color:#ffffff
+    style H fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ffffff
+    style I fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ffffff
+    style J fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ffffff
+    style K fill:#1e1b4b,stroke:#c084fc,stroke-width:2px,color:#ffffff
 ```
 
-## 🎯 Project Objectives
+---
 
-- Automate dataset profiling and identify potential data quality issues.
-- Infer whether a dataset represents a classification or regression task.
-- Build leakage-aware preprocessing and model evaluation pipelines.
-- Optimize model hyperparameters with Optuna.
-- Compare multiple model families using suitable evaluation metrics.
-- Generate explainability reports and reproducible experiment artifacts.
-- Track model versions and support controlled registration through MLflow.
+## 🔧 Core Engineering Capabilities
 
-## 🔧 Core ML & Platform Engineering Focus
+### 1. 🧠 Automated Task Inference & Leak-Free Preprocessing
+- **Task Inference (`detect_task_type`):** Inspects target data types and cardinality to automatically select classification or regression workflows (with manual override support).
+- **Leak-Free `ColumnTransformer`:** Fits median imputation and `StandardScaler` on numeric columns, and most-frequent imputation with unknown-safe `OneHotEncoder` on categorical columns exclusively on training partitions.
 
-### 1. Automated Data Quality & Schema Audit
+### 2. 🏆 Multi-Model Benchmarking Leaderboard
+- **Classification Suite:** Benchmarks `Random Forest Classifier`, `Gradient Boosting Classifier`, and `Logistic Regression` across weighted **F1 Score**, **Accuracy**, and **Training Latency (ms)**.
+- **Regression Suite:** Benchmarks `Random Forest Regressor`, `Gradient Boosting Regressor`, and `Ridge Regression` across **R2 Score**, **RMSE**, **MAE**, and **Training Latency (ms)**.
 
-Profiles datasets to identify:
+### 3. 🔍 Feature Importance & Exportable `.joblib` Artifacts
+- Automatically extracts the top 10 most influential features from tree-based `feature_importances_` or linear `coef_` weights.
+- Bundles the winning preprocessor and estimator into a single Scikit-Learn `Pipeline` ready for one-click `.joblib` download and production inference.
 
-- High-missingness and constant columns.
-- Duplicate rows and duplicate features.
-- Potential target leakage and suspicious identifiers.
-- Unexpected data types and high-cardinality categorical features.
-- Invalid values and inconsistent target labels.
+### 4. ⚡ FastAPI Service & Automated Pytest CI
+- **`GET /health`:** Service readiness endpoint.
+- **`POST /train`:** Pydantic-validated endpoint accepting JSON records, target column, and split configuration to return ranked benchmark metrics.
+- **GitHub Actions CI:** Runs automated Pytest suites across both classification and regression pipelines on every push.
 
-These checks flag potential problems for review; automated profiling alone cannot prove that a feature causes leakage.
-
-### 2. Leakage-Aware Preprocessing
-
-Uses `scikit-learn` `Pipeline` and `ColumnTransformer` to encapsulate preprocessing steps, including:
-
-- Missing-value imputation.
-- Numerical scaling where appropriate.
-- Categorical encoding.
-- Feature selection.
-- Optional target encoding with fold-aware handling.
-
-All learned preprocessing transformations must be fitted using training data only. Cross-validation should evaluate the complete pipeline, not preprocessing performed on the full dataset beforehand.
-
-### 3. Bayesian Hyperparameter Optimization
-
-Uses **Optuna** to search model hyperparameters through its optimization framework, with the Tree-structured Parzen Estimator (TPE) sampler as an option.
-
-Candidate models may include:
-
-- Logistic Regression and Ridge baselines.
-- Random Forest.
-- Gradient-boosted tree models such as XGBoost and LightGBM.
-
-The evaluation strategy adapts to the task: stratified K-fold cross-validation for suitable classification datasets and appropriate K-fold or time-aware validation for regression or temporal data.
-
-### 4. Model Evaluation & Quality Gates
-
-Evaluates candidate models against configurable quality criteria before registration.
-
-| Task | Example metrics |
-|---|---|
-| Classification | F1-score, Precision, Recall, ROC-AUC, PR-AUC |
-| Regression | MAE, RMSE, R² |
-| Operational quality | Training time, inference latency, artifact size |
-
-Quality gates can reject models that fail required thresholds or perform worse than an established baseline.
-
-### 5. Explainability & Model Reporting
-
-Uses SHAP where supported to explain model predictions and feature contributions. Generates model reports containing evaluation metrics, confusion matrices where applicable, feature importance visualizations, and relevant training configuration.
-
-### 6. Experiment Tracking & Model Registry
-
-Integrates MLflow to record parameters, metrics, artifacts, and model versions. Registration and promotion should occur only after configured validation checks pass.
-
-Model registration does not automatically guarantee production readiness; deployment should also consider reproducibility, input validation, latency, and monitoring requirements.
+---
 
 ## 🧰 Technology Stack
 
-- **Language:** Python
-- **Data Processing:** Pandas, NumPy
-- **Machine Learning:** Scikit-learn
-- **Hyperparameter Optimization:** Optuna
-- **Gradient Boosting:** XGBoost, LightGBM
-- **Explainability:** SHAP
-- **Experiment Tracking & Registry:** MLflow
-- **Interactive Dashboard:** Streamlit
-- **Testing:** Pytest
+| Component | Technology | Purpose |
+|---|---|---|
+| Programming Language | Python 3.11 | Core AutoML engine and services |
+| Machine Learning | Scikit-Learn, NumPy, SciPy | Preprocessing pipelines, estimators, and metrics |
+| Data Processing | Pandas | Tabular ingestion and schema inspection |
+| Web Studio UI | Streamlit | Interactive dark-neon no-code training dashboard |
+| Visualization | Plotly | Feature importance bar charts |
+| Backend API | FastAPI, Uvicorn, Pydantic | RESTful AutoML training endpoints |
+| Serialization | Joblib | Exportable end-to-end model artifacts |
+| Testing & CI | Pytest, HTTPX, GitHub Actions | Automated unit and endpoint validation |
+
+---
 
 ## 📂 Repository Structure
 
-```text id="l6ax3m"
+```text
 AutoML-Studio/
-├── src/
-│   ├── profiler/
-│   │   └── data_audit.py          # Dataset profiling and task inference
-│   ├── pipelines/
-│   │   └── preprocessing.py       # Leakage-aware preprocessing
-│   ├── optimizer/
-│   │   └── search.py              # Optuna tuning and cross-validation
-│   ├── evaluation/
-│   │   └── quality_gate.py        # Metrics and model acceptance checks
-│   └── registry/
-│       └── mlflow_manager.py      # Experiment tracking and registration
+├── .github/
+│   └── workflows/
+│       └── ci.yml                # Automated Pytest CI pipeline
+├── .streamlit/
+│   └── config.toml               # Dark-neon UI theme configuration
+├── api/
+│   └── main.py                   # FastAPI service (/health and /train)
 ├── app/
-│   └── dashboard.py               # Streamlit interface
+│   └── dashboard.py              # Interactive Streamlit AutoML Studio UI
+├── assets/
+│   ├── automl-banner.svg         # Animated hero banner SVG
+│   └── automl-pipeline.svg       # End-to-end architecture pipeline SVG
+├── src/
+│   └── engine/
+│       └── automl.py             # Task detection, preprocessing & benchmarking engine
 ├── tests/
+│   ├── test_api.py               # FastAPI endpoint tests
+│   └── test_automl.py            # Classification & regression AutoML tests
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-*This is a suggested repository layout. Adjust module names to match the actual implementation.*
+---
 
-## 🗺️ Engineering Roadmap
+## 💻 Local Setup & Execution
 
-- [x] Core orchestrator architecture and fold-safe pipeline design
-- [x] Automated dataset profiler and task inference module
-- [ ] Optuna hyperparameter tuning across linear and tree-based models
-- [ ] Automated cross-validation and model comparison reports
-- [ ] SHAP explanation and model card generation
-- [ ] Configurable quality gates and MLflow experiment tracking
-- [ ] Interactive Streamlit dashboard
-- [ ] Validated model registration and promotion workflow
-- [ ] Reproducible inference artifacts and automated tests
+### 1. Clone the Repository
 
-*Mark a milestone complete only when the corresponding implementation has been tested and is available in the repository.*
+```powershell
+git clone [https://github.com/Aditya70-creator/AutoML-Studio.git](https://github.com/Aditya70-creator/AutoML-Studio.git)
+cd AutoML-Studio
+```
 
-## 🔬 Evaluation & Reproducibility
+### 2. Create and Activate Virtual Environment
 
-For meaningful comparisons:
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-1. Separate training, validation, and final test data appropriately.
-2. Keep preprocessing inside the cross-validation pipeline.
-3. Select evaluation metrics based on the task and class distribution.
-4. Use consistent splits and documented random seeds where applicable.
-5. Tune models using training/validation data and reserve the final test set for final evaluation.
-6. Record dataset versions, preprocessing configuration, hyperparameters, and metrics in MLflow.
-7. Compare tuned models against simple baselines to verify that optimization adds value.
+### 3. Install Dependencies
 
-## ⚠️ Project Status
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-AutoML-Studio is under active development. The roadmap distinguishes implemented foundations from planned optimization, explainability, dashboard, and registry integrations.
+### 4. Run Automated Pytest Suite
 
-The actual feature set, supported model families, and quality-gate rules should be documented as they become available.
+```powershell
+$env:PYTHONPATH="."
+pytest -v
+```
+
+### 5. Launch the Streamlit Studio Dashboard
+
+```powershell
+streamlit run app/dashboard.py
+```
+
+### 6. Run the FastAPI Server (Optional)
+
+```powershell
+uvicorn api.main:app --reload --port 8000
+```
 
 ---
 
-*AutoML-Studio — Reproducible AutoML with leakage-aware evaluation and practical MLOps.*
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+## 👨‍💻 Author
+
+**Aditya Mitra**
+
+- **GitHub:** [@Aditya70-creator](https://github.com/Aditya70-creator)
+- **Repository:** [AutoML-Studio](https://github.com/Aditya70-creator/AutoML-Studio)
+
+---
+
+<div align="center">
+
+  **AutoML Studio**
+
+  *Automated tabular preprocessing, multi-model benchmarking, and production artifact generation.*
+
+</div>

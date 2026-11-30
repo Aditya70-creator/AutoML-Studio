@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811" />
+      <stop offset="50%" stop-color="#0a1124" />
+      <stop offset="100%" stop-color="#111536" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.8" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" opacity="0.5" />
+  <rect x="2" y="2" width="1196" height="316" rx="16" fill="none" stroke="url(#accent)" stroke-width="2" opacity="0.4" />
+
+  <rect x="0" y="45" width="6" height="230" rx="3" fill="url(#accent)" />
+
+  <circle cx="980" cy="90" r="90" fill="#818cf8" opacity="0.07">
+    <animate attributeName="r" values="80;105;80" dur="5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1060" cy="220" r="75" fill="#38bdf8" opacity="0.06">
+    <animate attributeName="r" values="65;90;65" dur="6s" repeatCount="indefinite" />
+  </circle>
+
+  <rect x="55" y="42" width="380" height="30" rx="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+  <circle cx="74" cy="57" r="5" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <text x="90" y="61" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" letter-spacing="1.2">NO-CODE TABULAR AUTOML ENGINE</text>
+
+  <text x="55" y="132" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="bold">AutoML Studio</text>
+  <text x="55" y="172" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="bold">Leak-Free Preprocessing  |  Multi-Model Leaderboard  |  Artifact Export</text>
+  <text x="55" y="210" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="15">ColumnTransformer Pipelines  |  Classification + Regression  |  FastAPI + Streamlit UI</text>
+
+  <rect x="55" y="238" width="175" height="34" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+  <circle cx="73" cy="255" r="4" fill="#38bdf8" />
+  <text x="86" y="259" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">Auto Task Detection</text>
+
+  <rect x="245" y="238" width="175" height="34" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.2" />
+  <circle cx="263" cy="255" r="4" fill="#34d399" />
+  <text x="276" y="259" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">Model Leaderboard</text>
+
+  <rect x="435" y="238" width="165" height="34" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.2" />
+  <circle cx="453" cy="255" r="4" fill="#818cf8" />
+  <text x="466" y="259" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">Joblib Export + API</text>
+
+  <rect x="780" y="45" width="365" height="230" rx="14" fill="url(#cardGrad)" stroke="#818cf8" stroke-width="1.5" />
+  <text x="805" y="78" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" letter-spacing="0.8">AUTOML LEADERBOARD SNAPSHOT</text>
+  <line x1="805" y1="90" x2="1120" y2="90" stroke="#334155" stroke-width="1" />
+
+  <text x="805" y="122" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">1. Gradient Boosting</text>
+  <text x="1120" y="122" text-anchor="end" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold">F1: 0.9648</text>
+  <rect x="805" y="132" width="315" height="8" rx="4" fill="#090d16" />
+  <rect x="805" y="132" width="302" height="8" rx="4" fill="url(#accent)" />
+
+  <text x="805" y="170" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">2. Random Forest</text>
+  <text x="1120" y="170" text-anchor="end" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold">F1: 0.9561</text>
+  <rect x="805" y="180" width="315" height="8" rx="4" fill="#090d16" />
+  <rect x="805" y="180" width="290" height="8" rx="4" fill="#38bdf8" />
+
+  <rect x="805" y="212" width="315" height="42" rx="8" fill="#090d16" stroke="#1e293b" stroke-width="1" />
+  <circle cx="825" cy="233" r="5" fill="#10b981" />
+  <text x="840" y="237" fill="#cbd5e1" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="bold">ARTIFACT: BEST_PIPELINE.JOBLIB</text>
+</svg>
